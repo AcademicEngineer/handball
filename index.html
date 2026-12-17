@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ハンドボール ポジション別 判断シミュレーター</title>
+  <meta name="description" content="ハンドボールのポジション別の動き・状況判断・パスとシュートのタイミングを学ぶシミュレーター" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤾</span>
+      <div>
+        <h1>ハンドボール 判断シミュレーター</h1>
+        <p class="sub">ポジション別の動き・状況判断・パスとシュートのタイミングを学ぶ <span class="ver">ver 1.1</span></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="guide" role="tab">① ポジション解説</button>
+      <button class="tab" data-tab="scenario" role="tab">② 戦術シナリオ</button>
+      <button class="tab" data-tab="drill" role="tab">③ 判断ドリル</button>
+      <button class="tab" data-tab="board" role="tab">④ 作戦ボード</button>
+    </nav>
+  </header>
+
+  <div class="role-bar">
+    <span class="role-label">ポジション</span>
+    <div class="roles" id="roles"></div>
+    <div class="view-toggle" id="view-toggle">
+      <span class="role-label">コート表示</span>
+      <button data-view="half">ハーフ</button><button data-view="full">全体</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="court-wrap">
+      <div class="court-box">
+        <canvas id="court" aria-label="ハンドボールコート"></canvas>
+        <div class="court-msg" id="court-msg" hidden></div>
+      </div>
+      <div class="timer" id="timer" hidden><div class="timer-fill" id="timer-fill"></div><span id="timer-text"></span></div>
+      <div class="legend">
+        <span><i class="dot att"></i>攻撃</span>
+        <span><i class="dot def"></i>DF（左から1〜6）</span>
+        <span><i class="dot gk"></i>GK</span>
+        <span><i class="dot ball"></i>ボール</span>
+        <span class="muted">LW=左サイド LB=左45 CB=センター RB=右45 RW=右サイド PV=ポスト</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="pane" id="pane-guide"></div>
+      <div class="pane" id="pane-scenario" hidden></div>
+      <div class="pane" id="pane-drill" hidden></div>
+      <div class="pane" id="pane-board" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    評価は距離・角度・DFの位置関係から計算した<strong>学習用の簡易モデル</strong>です。実際の試合では個人の技術・利き手・GKなども影響します。
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/drill.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
